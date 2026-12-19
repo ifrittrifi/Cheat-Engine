@@ -22,7 +22,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          dkp-pacman -Sy --noconfirm
+          for i in 1 2 3 4 5; do dkp-pacman -Sy --noconfirm && break; echo "retry $i"; sleep 15; done
           dkp-pacman -S --noconfirm --needed switch-dev deko3d uam switch-curl switch-zlib switch-mbedtls switch-bzip2 switch-libjpeg-turbo switch-libpng switch-freetype
 
       - name: Build nanovg
