@@ -1,0 +1,46 @@
+name: Build Breeze
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack source zip (if the source is uploaded as a zip)
+        run: |
+          apt-get update -qq && apt-get install -y -qq unzip
+          if ls Breeze-Beta-master*.zip >/dev/null 2>&1; then
+            unzip -q -o Breeze-Beta-master*.zip
+          fi
+          test -d Breeze-Beta-master
+
+      - name: Install dependencies
+        run: |
+          dkp-pacman -Sy --noconfirm
+          dkp-pacman -S --noconfirm --needed switch-dev deko3d uam switch-curl switch-zlib switch-mbedtls switch-bzip2 switch-libjpeg-turbo switch-libpng switch-freetype
+
+      - name: Build nanovg
+        working-directory: Breeze-Beta-master
+        run: make -C nanovg -j2
+
+      - name: Build Breeze
+        working-directory: Breeze-Beta-master
+        run: make -j2
+
+      - name: Collect output
+        run: |
+          mkdir -p out/switch/Breeze
+          cp Breeze-Beta-master/*.nro out/switch/Breeze/ || true
+          cp Breeze-Beta-master/*.nacp out/switch/Breeze/ 2>/dev/null || true
+          ls -l out/switch/Breeze
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Breeze-memdump
+          path: out
