@@ -1,4 +1,4 @@
-name: Build Brezee Dump
+name: Build Cheat Engine
 
 on:
   push:
@@ -29,17 +29,17 @@ jobs:
         working-directory: Breeze-Beta-master
         run: make -C nanovg -j2
 
-      - name: Build Brezee Dump
+      - name: Build Cheat Engine
         working-directory: Breeze-Beta-master
         run: make -j2
 
       - name: Collect output
         run: |
-          mkdir -p out/switch/BrezeeDump
-          cp Breeze-Beta-master/BrezeeDump.nro out/switch/BrezeeDump/
-          ls -l out/switch/BrezeeDump
+          mkdir -p out/switch/CheatEngine
+          cp Breeze-Beta-master/CheatEngine.nro out/switch/CheatEngine/
+          ls -l out/switch/CheatEngine
 
       - uses: actions/upload-artifact@v4
         with:
-          name: BrezeeDump
+          name: CheatEngine
           path: out
