@@ -1,4 +1,4 @@
-name: Build Breeze
+name: Build Brezee Dump
 
 on:
   push:
@@ -29,18 +29,17 @@ jobs:
         working-directory: Breeze-Beta-master
         run: make -C nanovg -j2
 
-      - name: Build Breeze
+      - name: Build Brezee Dump
         working-directory: Breeze-Beta-master
         run: make -j2
 
       - name: Collect output
         run: |
-          mkdir -p out/switch/Breeze
-          cp Breeze-Beta-master/*.nro out/switch/Breeze/ || true
-          cp Breeze-Beta-master/*.nacp out/switch/Breeze/ 2>/dev/null || true
-          ls -l out/switch/Breeze
+          mkdir -p out/switch/BrezeeDump
+          cp Breeze-Beta-master/BrezeeDump.nro out/switch/BrezeeDump/
+          ls -l out/switch/BrezeeDump
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Breeze-memdump
+          name: BrezeeDump
           path: out
