@@ -15,10 +15,10 @@ jobs:
       - name: Unpack source zip (if the source is uploaded as a zip)
         run: |
           apt-get update -qq && apt-get install -y -qq unzip
-          if ls Breeze-Beta-master*.zip >/dev/null 2>&1; then
-            unzip -q -o Breeze-Beta-master*.zip
+          if ls Cheat-Engine.zip >/dev/null 2>&1; then
+            unzip -q -o Cheat-Engine.zip
           fi
-          test -d Breeze-Beta-master
+          test -d Cheat-Engine
 
       - name: Install dependencies
         run: |
@@ -26,17 +26,17 @@ jobs:
           dkp-pacman -S --noconfirm --needed switch-dev deko3d uam switch-curl switch-zlib switch-mbedtls switch-bzip2 switch-libjpeg-turbo switch-libpng switch-freetype
 
       - name: Build nanovg
-        working-directory: Breeze-Beta-master
+        working-directory: Cheat-Engine
         run: make -C nanovg -j2
 
       - name: Build Cheat Engine
-        working-directory: Breeze-Beta-master
+        working-directory: Cheat-Engine
         run: make -j2
 
       - name: Collect output
         run: |
           mkdir -p out/switch/CheatEngine
-          cp Breeze-Beta-master/CheatEngine.nro out/switch/CheatEngine/
+          cp Cheat-Engine/CheatEngine.nro out/switch/CheatEngine/
           ls -l out/switch/CheatEngine
 
       - uses: actions/upload-artifact@v4
